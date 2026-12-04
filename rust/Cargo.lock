@@ -374,9 +374,9 @@ dependencies = [
 
 [[package]]
 name = "cc"
-version = "1.12.0"
+version = "1.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
+checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
 dependencies = [
  "find-msvc-tools",
  "shlex",
@@ -942,9 +942,9 @@ checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
 
 [[package]]
 name = "find-msvc-tools"
-version = "0.1.16"
+version = "0.1.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
+checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 
 [[package]]
 name = "fnv"
@@ -1279,6 +1279,19 @@ checksum = "ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c"
 dependencies = [
  "bytes",
  "http",
+]
+
+[[package]]
+name = "http-body-util"
+version = "0.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c"
+dependencies = [
+ "bytes",
+ "futures-core",
+ "http",
+ "http-body",
+ "pin-project-lite",
 ]
 
 [[package]]
@@ -1911,6 +1924,8 @@ checksum = "b7be7e72968ae2eeab9d4a15e4d151ef7b7b28fbba41bc381acc6119dd50a312"
 dependencies = [
  "derive_more 1.0.0",
  "futures",
+ "hyper",
+ "pin-project",
  "rand 0.10.4",
  "rand 0.9.5",
  "rand_core 0.6.4",
@@ -2004,6 +2019,21 @@ dependencies = [
  "rand 0.9.5",
  "thiserror 2.0.21",
  "uniffi 0.29.5",
+]
+
+[[package]]
+name = "proton-vpn-captive-portal-prober"
+version = "0.1.0"
+source = "sparse+https://rust-registry.proton.me/index/"
+checksum = "c7ec5cfb9d02c8cccc4dcd9a38c0b71e6f46a34ffa0eeb2a113dbf3139c9f4d3"
+dependencies = [
+ "derive_more 2.1.1",
+ "futures",
+ "http-body-util",
+ "hyper",
+ "proton-os-interface",
+ "thiserror 2.0.21",
+ "url",
 ]
 
 [[package]]
@@ -2126,7 +2156,7 @@ dependencies = [
 
 [[package]]
 name = "protun"
-version = "4.0.0"
+version = "4.0.1"
 dependencies = [
  "async-compat",
  "derive_more 2.1.1",
@@ -2136,6 +2166,7 @@ dependencies = [
  "log",
  "mio",
  "muon",
+ "proton-pfff-module",
  "proton-vpn-rcrl",
  "pvpnclient",
  "rand 0.10.4",
@@ -2148,9 +2179,9 @@ dependencies = [
 
 [[package]]
 name = "psl"
-version = "2.1.270"
+version = "2.1.271"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7433e777e7ffa2872492c7dcbab0d002c3221da7b561087e22771bafc57a4e03"
+checksum = "25275108ac5be41cf3447b3abd2b6235f105947785db0fef91d7bea08cce80b6"
 dependencies = [
  "psl-types",
 ]
@@ -2173,9 +2204,9 @@ dependencies = [
 
 [[package]]
 name = "pvpnclient"
-version = "5.6.0"
+version = "6.0.0"
 source = "sparse+https://rust-registry.proton.me/index/"
-checksum = "518a98846cd28dd44e109c6d6474fd38847b3683c0f0bd722c255dcd596ea721"
+checksum = "f8f4eadfcf9ed2be3a498a099490cc1d542c309381dbfad163d3bf09631b5f02"
 dependencies = [
  "base64 0.13.1",
  "cookie_store",
@@ -2190,6 +2221,7 @@ dependencies = [
  "proton-boringtun",
  "proton-os-interface",
  "proton-pfff",
+ "proton-vpn-captive-portal-prober",
  "proton-vpn-local-agent",
  "proton-vpn-netstack",
  "proton-vpn-rcrl",
@@ -2384,9 +2416,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.47"
+version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
+checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
 dependencies = [
  "log",
  "once_cell",
