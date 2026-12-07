@@ -1,0 +1,13 @@
+[toolchain]
+# Pinned so that CI builds are reproducible and the cached rust/target stays valid.
+# Keep in sync with RUST_IMAGE in protun/.gitlab-ci.yml.
+# The CI cache key includes this file: changing it starts a fresh cache.
+channel = "1.97.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]
+targets = [
+    "aarch64-linux-android",
+    "armv7-linux-androideabi",
+    "i686-linux-android",
+    "x86_64-linux-android",
+]
