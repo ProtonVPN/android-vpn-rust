@@ -160,6 +160,21 @@ val generateUniFFIBindingsTask = tasks.register<Exec>("generateUniFFIBindings") 
     commandLine = listOf("cargo", "run", "--bin", "uniffi-bindgen", "generate", "--library", "target/$targetProfileDir/lib${rustCrateName}.so", "--language", "kotlin", "--config", "uniffi.toml", "--out-dir", generatedUniffiDirectory.get().asFile.path)
 }
 
+// CI only: reuse the Rust outputs (rustJniLibs + generated UniFFI sources) produced by an earlier
+// job instead of invoking cargo. Cargo isn't run at all, so nothing checks that the outputs match
+// the current sources: don't use it locally after changing Rust code.
+if (project.hasProperty("skipCargo")) {
+    val missing = listOf(
+        layout.buildDirectory.dir("rustJniLibs").get().asFile,
+        generatedUniffiDirectory.get().asFile,
+    ).filterNot { it.exists() }
+    if (missing.isNotEmpty()) {
+        throw GradleException("skipCargo is set but prebuilt Rust outputs are missing: $missing")
+    }
+    tasks.matching { it.name.startsWith("cargoBuild") || it.name == "generateUniFFIBindings" }
+        .configureEach { enabled = false }
+}
+
 // Ensure that the Rust library is built before merging JNI libs into the AAR.
 // issue: https://github.com/mozilla/rust-android-gradle/issues/85
 tasks.whenTaskAdded {
